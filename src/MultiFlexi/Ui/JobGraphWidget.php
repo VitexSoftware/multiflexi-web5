@@ -107,7 +107,7 @@ class JobGraphWidget extends \Ease\Html\DivTag
             ['rgb(110,183,135)', _('Success (0)')],
             ['rgb(214,104,98)', _('Failed')],
             ['rgb(214,190,110)', _('Not runnable (127)')],
-            ['rgb(145,132,217)', _('Exception (255)')],
+            ['rgb(178,53,74)', _('Exception (255)')],
             ['rgb(147,151,171)', _('Waiting')],
         ] as [$color, $label]) {
             $legend->addItem(new \Ease\Html\SpanTag('<i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'.$color.';margin-right:5px;"></i>'.htmlspecialchars((string) $label), ['class' => 'me-3']));

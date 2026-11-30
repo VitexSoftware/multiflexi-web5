@@ -120,7 +120,7 @@ class JobGraph
             'success' => [110, 183, 135],
             'failure' => [214, 104, 98],
             'noexec' => [214, 190, 110],
-            'exception' => [145, 132, 217],
+            'exception' => [178, 53, 74],
             'waiting' => [147, 151, 171],
         ];
 

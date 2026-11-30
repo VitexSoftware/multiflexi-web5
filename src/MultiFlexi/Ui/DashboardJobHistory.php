@@ -48,7 +48,7 @@ class DashboardJobHistory extends \Ease\Html\DivTag
             ['success', _('Success (0)'), 'rgb(110,183,135)'],
             ['fail', _('Failed'), 'rgb(214,104,98)'],
             ['noexec', _('Not runnable (127)'), 'rgb(214,190,110)'],
-            ['exception', _('Exception (255)'), 'rgb(145,132,217)'],
+            ['exception', _('Exception (255)'), 'rgb(178,53,74)'],
             ['waiting', _('Waiting'), 'rgb(147,151,171)'],
         ];
         $legendHtml = '';

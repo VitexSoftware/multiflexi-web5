@@ -82,7 +82,7 @@ a.nc-issue-app:hover, a.nc-issue-app:focus-visible { color: var(--color-text); t
 .nc-tip-row b { margin-left: auto; padding-left: var(--space-4); font-weight: 600; }
 .nc-seg-fail { background: var(--color-fail); border-radius: 0 0 2px 2px; }
 .nc-seg-ok { background: var(--color-ok); }
-.nc-seg-exc { background: var(--color-exception); }
+.nc-seg-exc { background: var(--color-crash); }
 .nc-seg-wait { background: var(--color-neutral-600); border-radius: 2px 2px 0 0; }
 .nc-chart-labels { display: flex; gap: 3px; font-size: 11px; color: var(--color-neutral-500); }
 .nc-chart-labels span { flex: 1; text-align: center; white-space: nowrap; overflow: visible; }

@@ -44,6 +44,8 @@
   --color-fail: oklch(0.66 0.13 25);
   --color-fail-text: oklch(0.76 0.11 25);
   --color-exception: oklch(0.8 0.1 85);
+  /* Exit code 255 (uncaught exception) on job charts: a darker red, still an alarm */
+  --color-crash: oklch(0.52 0.16 15);
 
   --font-heading: "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
@@ -291,7 +293,7 @@ table.dataTable > tbody > tr:hover > * { box-shadow: inset 0 0 0 9999px color-mi
 :root {
   --job-success: 110, 183, 135;
   --job-failed: 214, 104, 98;
-  --job-exception: 145, 132, 217;
+  --job-exception: 178, 53, 74;
   --job-noexec: 214, 190, 110;
   --job-blocked: 214, 160, 100;
   --job-pending: 147, 151, 171;
