@@ -35,10 +35,27 @@ class AppAssignment extends DivTag
 {
     public function __construct(Application $application, $properties = [])
     {
+        $accessibleCompanyIds = array_map('intval', \MultiFlexi\Security\CompanyAccessControl::getCurrentUserAccessibleCompanies());
         $companies = new Company();
-        $allCompanies = $companies->listingQuery()->select(['id', 'name', 'logo'], true)->orderBy('name')->fetchAll();
+        $companiesQuery = $companies->listingQuery()->select(['id', 'name', 'logo'], true)->orderBy('name');
+
+        if (empty($accessibleCompanyIds)) {
+            $companiesQuery->where('1=0');
+        } else {
+            $companiesQuery->where('id IN ('.implode(',', $accessibleCompanyIds).')');
+        }
+
+        $allCompanies = $companiesQuery->fetchAll();
         $companyApp = new CompanyApp();
-        $assignedTo = $companyApp->listingQuery()->where('app_id', $application->getMyKey())->fetchAll('company_id');
+        $assignedQuery = $companyApp->listingQuery()->where('app_id', $application->getMyKey());
+
+        if (empty($accessibleCompanyIds)) {
+            $assignedQuery->where('1=0');
+        } else {
+            $assignedQuery->where('company_id IN ('.implode(',', $accessibleCompanyIds).')');
+        }
+
+        $assignedTo = $assignedQuery->fetchAll('company_id');
 
         $assignmentsTable = new Table(null, ['class' => 'table table-hover mb-0', 'id' => 'assignments-table']);
         $assignmentsTable->addRowHeaderColumns([_('Company'), _('Assigned')], ['class' => 'thead-light']);

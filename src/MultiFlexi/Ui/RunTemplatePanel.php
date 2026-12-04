@@ -134,16 +134,21 @@ class RunTemplatePanel extends \Ease\TWB5\Panel
 
         $statusCol = $headerRow->addColumn(3, [
             new \Ease\Html\DivTag([
-                new \Ease\Html\SmallTag(_('Status'), ['class' => 'fw-bold text-uppercase d-block mb-1 small', 'style' => 'color: rgba(255,255,255,0.6);']),
-                new \Ease\TWB5\Widgets\Toggle('active', $runtemplate->getDataValue('active') ? true : false, $runtemplate->getDataValue('active') ? 'false' : 'true', [
-                    'title' => $runtemplate->getDataValue('active') ? _('Enabled') : _('Disabled'),
-                    'data-runtemplate' => $runtemplateId,
-                    'id' => 'enabler',
-                    'data-on' => _('Enabled'),
-                    'data-off' => _('Disabled'),
-                    'data-size' => 'small',
-                ]),
-                new \Ease\Html\SpanTag('', ['id' => 'deactivated']),
+                new \Ease\Html\DivTag([
+                    new \Ease\Html\SmallTag(_('Status'), ['class' => 'fw-bold text-uppercase small', 'style' => 'color: rgba(255,255,255,0.75);']),
+                    new \Ease\Html\DivTag([
+                        new \Ease\TWB5\Widgets\Toggle('active', $runtemplate->getDataValue('active') ? true : false, $runtemplate->getDataValue('active') ? 'false' : 'true', [
+                            'title' => $runtemplate->getDataValue('active') ? _('Enabled') : _('Disabled'),
+                            'data-runtemplate' => $runtemplateId,
+                            'id' => 'enabler',
+                            'data-on' => _('Enabled'),
+                            'data-off' => _('Disabled'),
+                            'data-onstyle' => 'success',
+                            'data-offstyle' => 'danger',
+                        ]),
+                    ], ['class' => 'rt-status-toggle']),
+                ], ['class' => 'd-flex align-items-center justify-content-center gap-3']),
+                new \Ease\Html\SpanTag('', ['id' => 'deactivated', 'class' => 'd-block mt-1']),
             ], ['class' => 'p-2 rounded border text-center shadow-sm', 'style' => 'background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2) !important; color: rgba(255,255,255,0.8);']),
         ]);
         $statusCol->addTagClass('my-auto');
@@ -278,6 +283,11 @@ class RunTemplatePanel extends \Ease\TWB5\Panel
             .runtemplate-tabs .nav-link:hover { color: var(--bs-body-color); }
             .runtemplate-tabs .nav-link.active { color: var(--bs-link-color); border-bottom: 3px solid var(--bs-primary); background: transparent; }
             .btn-group-vertical > .btn { border-radius: 4px !important; margin-bottom: 2px; }
+            .rt-status-toggle .toggle { min-height: 3rem !important; height: 3rem !important; border-width: 0; transition: box-shadow 160ms ease-in-out, filter 160ms ease-in-out; }
+            .rt-status-toggle .toggle:not(.off) { box-shadow: 0 0 0.35rem rgba(25, 135, 84, 0.75), 0 0 1rem rgba(25, 135, 84, 0.65) !important; }
+            .rt-status-toggle .toggle.off { box-shadow: 0 0 0.35rem rgba(220, 53, 69, 0.8), 0 0 1rem rgba(220, 53, 69, 0.65) !important; }
+            .rt-status-toggle .toggle .toggle-group,
+            .rt-status-toggle .toggle .toggle-group > .btn { min-height: 3rem !important; height: 3rem !important; line-height: 2rem !important; }
 CSS);
         $this->addTagClass('runtemplate-tabs');
 

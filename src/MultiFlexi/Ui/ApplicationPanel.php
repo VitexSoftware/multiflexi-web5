@@ -56,8 +56,16 @@ class ApplicationPanel extends Panel
         ]);
         $titleCol->addTagClass('my-auto');
 
+        $accessibleCompanyIds = array_map('intval', \MultiFlexi\Security\CompanyAccessControl::getCurrentUserAccessibleCompanies());
         $ca = new \MultiFlexi\CompanyApp(null);
         $usedInCompaniesQuery = $ca->listingQuery()->select(['companyapp.company_id', 'company.name', 'company.slug', 'company.logo'], true)->leftJoin('company ON company.id = companyapp.company_id')->where('app_id', $this->application->getMyKey());
+
+        if (empty($accessibleCompanyIds)) {
+            $usedInCompaniesQuery->where('1=0');
+        } else {
+            $usedInCompaniesQuery->where('companyapp.company_id IN ('.implode(',', $accessibleCompanyIds).')');
+        }
+
         // Count first (cheap), then fetch only a capped page of rows: rendering every
         // company that uses this app (each pulling in CompanyRuntemplatesLinks and its
         // own queries) was previously unbounded and could exhaust memory_limit for apps
@@ -108,8 +116,9 @@ CSS);
             $this->headRow->addColumn(4, '');
         }
 
-        if ($application->getMyKey()) {
-            $runtemplateCount = (new \MultiFlexi\RunTemplate())->getFluentPDO()->from('runtemplate')->where('app_id', $application->getMyKey())->count();
+        if ($application->getMyKey() && \MultiFlexi\Security\RbacHelpers::currentUserHasPermission('applications.delete')) {
+            $runtemplateQuery = (new \MultiFlexi\RunTemplate())->getFluentPDO()->from('runtemplate')->where('app_id', $application->getMyKey());
+            $runtemplateCount = $runtemplateQuery->count();
 
             if ($runtemplateCount > 0) {
                 $removeButton = new LinkButton('#', '🪦&nbsp;'._('Remove'), 'outline-danger btn-sm shadow-sm disabled', [

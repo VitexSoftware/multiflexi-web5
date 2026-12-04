@@ -167,9 +167,18 @@ $instanceRow->addColumn(4, new AppEditorForm($apps));
 // }
 
 $jobber = new Job();
-$jobs = $jobber->listingQuery()->select(['job.id', 'job.company_id', 'job.begin', 'job.exitcode', 'user.login', 'job.launched_by', 'company.name'], true)->leftJoin('company ON company.id = job.company_id')
+$jobsQuery = $jobber->listingQuery()->select(['job.id', 'job.company_id', 'job.begin', 'job.exitcode', 'user.login', 'job.launched_by', 'company.name'], true)->leftJoin('company ON company.id = job.company_id')
     ->leftJoin('user ON user.id = job.launched_by')
-    ->where('app_id', $apps->getMyKey())->limit(10)->orderBy('job.id DESC')->fetchAll();
+    ->where('app_id', $apps->getMyKey())->limit(10)->orderBy('job.id DESC');
+$accessibleCompanyIds = array_map('intval', \MultiFlexi\Security\CompanyAccessControl::getCurrentUserAccessibleCompanies());
+
+if (empty($accessibleCompanyIds)) {
+    $jobsQuery->where('1=0');
+} else {
+    $jobsQuery->where('job.company_id IN ('.implode(',', $accessibleCompanyIds).')');
+}
+
+$jobs = $jobsQuery->fetchAll();
 $jobList = new Table();
 $jobList->addRowHeaderColumns([_('Job ID'), _('Company'), _('Launch time'), _('Exit Code'), _('Launched by')]);
 

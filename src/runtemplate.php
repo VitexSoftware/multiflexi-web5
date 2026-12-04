@@ -25,9 +25,21 @@ WebPage::singleton()->onlyForLogged();
 
 $runTemplate = new RunTemplate(WebPage::getRequestValue('id', 'int'));
 
+$isNewRunTemplate = WebPage::getRequestValue('new', 'int') === 1;
+$companyId = $isNewRunTemplate
+    ? (int) WebPage::getRequestValue('company_id', 'int')
+    : (int) $runTemplate->getDataValue('company_id');
+
+\MultiFlexi\Security\CompanyAccessControl::enforceCompanyAccess(
+    $companyId,
+    $isNewRunTemplate
+        ? _('You do not have access to this company')
+        : _('You do not have access to this RunTemplate'),
+);
+
 $actions = new \MultiFlexi\ActionConfig();
 
-if (WebPage::getRequestValue('new', 'int') === 1) {
+if ($isNewRunTemplate) {
     $app = new LocalizedApplication(WebPage::getRequestValue('app_id', 'int'));
     $runTemplate->setDataValue('app_id', WebPage::getRequestValue('app_id', 'int'));
     $runTemplate->setDataValue('company_id', WebPage::getRequestValue('company_id', 'int'));

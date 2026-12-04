@@ -26,6 +26,14 @@ $state = \Ease\TWB5\WebPage::getRequestValue('state') === 'true';
 $result = 400;
 
 if ($appId && $companyId) {
+    if (!\MultiFlexi\Security\CompanyAccessControl::currentUserCanAccessCompany((int) $companyId)) {
+        http_response_code(403);
+        header('Content-Type: application/json');
+        echo json_encode(['result' => 'error']);
+
+        exit;
+    }
+
     $company = new \MultiFlexi\Company($companyId);
 
     if ($company->getMyKey()) {
