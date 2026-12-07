@@ -94,11 +94,12 @@ CSS);
 
             // Allowed values of a "set" field; fall back to the definition file
             // for applications imported before the conffield options column existed.
-            if ($field->getType() === 'set' && $field->getOptions() === [] && !empty($optionsOf[$fieldName])) {
+            if (\in_array($field->getType(), ['set', 'multiset'], true) && $field->getOptions() === [] && !empty($optionsOf[$fieldName])) {
                 $field->setOptions($optionsOf[$fieldName]);
             }
 
             $isSelect = $field->getType() === 'set' && $field->getOptions() !== [];
+            $isMulti = $field->getType() === 'multiset' && $field->getOptions() !== [];
 
             $inputCaption = new \Ease\Html\StrongTag($fieldName);
             $isBool = $field->getType() === 'bool';
@@ -108,6 +109,14 @@ CSS);
 
             if ($isBool) {
                 $input = BoolFieldWidget::toggle($fieldName, $field->getValue());
+            } elseif ($isMulti) {
+                $selectedValues = (string) ($field->getValue() ?? '');
+
+                if ($selectedValues === '') {
+                    $selectedValues = (string) ($field->getDefaultValue() ?? '');
+                }
+
+                $input = PillBox::forField($field, $fieldName, $selectedValues, ['class' => 'form-control form-control-sm']);
             } elseif ($isSelect) {
                 $selected = (string) ($field->getValue() ?? '');
 
@@ -115,7 +124,11 @@ CSS);
                     $selected = (string) ($field->getDefaultValue() ?? '');
                 }
 
-                $choices = $field->getOptions();
+                $choices = [];
+
+                foreach (array_keys($field->getOptions()) as $optionValue) {
+                    $choices[(string) $optionValue] = $field->getOptionLabel((string) $optionValue, (string) setlocale(\LC_MESSAGES, '0'));
+                }
 
                 if ($selected !== '' && !\array_key_exists($selected, $choices)) {
                     $choices[$selected] = $selected;
