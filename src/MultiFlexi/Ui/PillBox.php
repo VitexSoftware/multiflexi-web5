@@ -46,6 +46,18 @@ class PillBox extends \Ease\Html\InputTextTag
         WebPage::singleton()->includeJavaScript('js/selectize.min.js');
         WebPage::singleton()->includeCss('css/selectize.css');
         WebPage::singleton()->includeCss('css/selectize.bootstrap5.css');
+        WebPage::singleton()->addCss(<<<'CSS'
+.selectize-control { position: relative; }
+.selectize-control .selectize-dropdown {
+    position: absolute; width: 100%; z-index: 2000;
+    background-color: var(--color-surface, var(--bs-body-bg, Canvas));
+    color: var(--color-text, var(--bs-body-color, CanvasText));
+    border: 1px solid var(--color-divider, var(--bs-border-color, #888));
+    box-shadow: 0 6px 16px rgba(0,0,0,.35);
+}
+.selectize-control .selectize-dropdown .option { color: inherit; }
+.selectize-control .selectize-dropdown .option.active { background-color: var(--color-accent, #0d6efd); color: #fff; }
+CSS);
 
         return new self($name, $available, \MultiFlexi\ConfigField::splitValues($value), $properties);
     }
