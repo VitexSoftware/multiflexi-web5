@@ -48,7 +48,10 @@ class PillBox extends \Ease\Html\InputTextTag
         WebPage::singleton()->includeCss('css/selectize.bootstrap5.css');
         WebPage::singleton()->addCss(<<<'CSS'
 .selectize-control { position: relative; }
-.selectize-control .selectize-dropdown {
+.selectize-control .selectize-dropdown,
+.selectize-control .selectize-dropdown.form-control,
+.selectize-control .selectize-dropdown.form-control-sm {
+    height: auto !important; min-height: 0 !important; padding: 0 !important;
     position: absolute; width: 100%; z-index: 2000;
     background-color: var(--color-surface, var(--bs-body-bg, Canvas));
     color: var(--color-text, var(--bs-body-color, CanvasText));
@@ -84,6 +87,7 @@ $(document).ready(function() {
 EOD.$this->getTagID().<<<'EOD'
 ').selectize({
                 plugins: ['remove_button'],
+                copyClassesToDropdown: false,
                 valueField: 'id',
                 maxOptions: 10000,
                 labelField: 'name',
