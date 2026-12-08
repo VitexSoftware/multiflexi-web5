@@ -30,7 +30,16 @@ class CompanySelect extends \Ease\Html\SelectTag
 
         $companies['0'] = _('Please Select Company');
 
-        foreach ($companer->listingQuery() as $company) {
+        $accessibleIds = array_map('intval', \MultiFlexi\Security\CompanyAccessControl::getCurrentUserAccessibleCompanies());
+        $companyQuery = $companer->listingQuery();
+
+        if (empty($accessibleIds)) {
+            $companyQuery->where('1=0');
+        } else {
+            $companyQuery->where('company.id IN ('.implode(',', $accessibleIds).')');
+        }
+
+        foreach ($companyQuery as $company) {
             $companies[(string) $company['id']] = empty($company['name']) ? (string) ($company['id']) : $company['name'];
         }
 

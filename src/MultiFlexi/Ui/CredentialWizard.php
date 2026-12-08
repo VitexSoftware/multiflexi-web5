@@ -206,7 +206,16 @@ class CredentialWizard extends \Ease\Html\DivTag
         $container->addItem(new \Ease\Html\PTag(_('Choose the company for which you want to create credentials.')));
 
         $company = new \MultiFlexi\Company();
-        $companies = $company->listingQuery()->orderBy('name')->fetchAll();
+        $accessibleIds = array_map('intval', \MultiFlexi\Security\CompanyAccessControl::getCurrentUserAccessibleCompanies());
+        $companiesQuery = $company->listingQuery()->orderBy('name');
+
+        if (empty($accessibleIds)) {
+            $companiesQuery->where('1=0');
+        } else {
+            $companiesQuery->where('company.id IN ('.implode(',', $accessibleIds).')');
+        }
+
+        $companies = $companiesQuery->fetchAll();
 
         if (empty($companies)) {
             $container->addItem(new \Ease\TWB5\Alert('warning', _('No companies found. Please create a company first.')));

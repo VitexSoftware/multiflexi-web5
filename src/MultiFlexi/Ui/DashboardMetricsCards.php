@@ -38,7 +38,16 @@ class DashboardMetricsCards extends \Ease\TWB5\Row
         // Metriky pro karty
         $totalJobs = $jobber->listingQuery()->count();
         $totalApps = $apper->listingQuery()->where('enabled', 1)->count();
-        $totalCompanies = $companyer->listingQuery()->where('enabled', 1)->count();
+        $accessibleIds = array_map('intval', \MultiFlexi\Security\CompanyAccessControl::getCurrentUserAccessibleCompanies());
+        $companiesQuery = $companyer->listingQuery()->where('enabled', 1);
+
+        if (empty($accessibleIds)) {
+            $companiesQuery->where('1=0');
+        } else {
+            $companiesQuery->where('company.id IN ('.implode(',', $accessibleIds).')');
+        }
+
+        $totalCompanies = $companiesQuery->count();
         $totalRunTemplates = $runtempler->listingQuery()->count();
 
         // Celkem jobů

@@ -94,10 +94,15 @@ if ($what === 'all' || $what === 'Company') {
     $companer = new \MultiFlexi\Company();
     $companyFound = $companer->listingQuery()->where('name LIKE "%'.$searchTerm.'%"')->whereOr(['id' => $searchTerm]);
 
-    if ($companyFound->count()) {
-        foreach ($companyFound as $company) {
-            addResult($foundItems, $resultCards, 'company.php?id='.$company['id'], 'Company', $company['name'], 'name', $company['name']);
+    // Filter in PHP: a where() after whereOr() would bind as "A OR B AND scope" and leak name matches.
+    $accessibleCompanyIds = array_map('intval', \MultiFlexi\Security\CompanyAccessControl::getCurrentUserAccessibleCompanies());
+
+    foreach ($companyFound as $company) {
+        if (!\in_array((int) $company['id'], $accessibleCompanyIds, true)) {
+            continue;
         }
+
+        addResult($foundItems, $resultCards, 'company.php?id='.$company['id'], 'Company', $company['name'], 'name', $company['name']);
     }
 }
 
