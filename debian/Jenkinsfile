@@ -10,7 +10,8 @@ String[] distributions = [
 			//                 // Re-enable once the stack builds cleanly for Forky.
 			'ubuntu:jammy',
 			'ubuntu:noble',
-			'ubuntu:resolute',
+			// 'ubuntu:resolute', // Disabled: repo.vitexsoftware.com has no dists/resolute/main/binary-arm64
+			//                    // index (404), so the Test stage fails and blocks Publish to Aptly.
 ]
 
 String vendor = 'vitexsoftware'
