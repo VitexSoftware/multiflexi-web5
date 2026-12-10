@@ -82,7 +82,7 @@ config exposing it at `/multiflexi`, and reads its configuration from
 ### From source (development)
 
 ```bash
-git clone https://github.com/Vitexus/multiflexi-web5.git
+git clone https://github.com/VitexSoftware/multiflexi-web5.git
 cd multiflexi-web5
 make vendor                  # composer install (+ copies DataTables assets)
 cp debian/conf/.env.template .env   # then edit DB_* and ENCRYPTION_MASTER_KEY
@@ -113,13 +113,12 @@ Common `make` targets (run `make help` for the full list):
 | Target                      | Purpose                                  |
 |-----------------------------|------------------------------------------|
 | `make vendor`               | Install Composer dependencies            |
-| `make phpunit`              | Run the PHPUnit test suite               |
+| `make phpunit` / `make tests` | Run the PHPUnit test suite             |
 | `make static-code-analysis` | Run PHPStan                              |
 | `make cs`                   | Apply coding standards (php-cs-fixer)    |
 | `make debs`                 | Build the Debian package                 |
 | `make redeb`                | Rebuild and reinstall the `.deb` locally |
 | `make docs`                 | Build the Sphinx HTML documentation      |
-| `make gdpr-migration`       | Run the GDPR Article 16 DB migration     |
 
 ### Tests
 
@@ -146,9 +145,9 @@ Generated build artifacts are ignored via `debian/.gitignore`.
 
 ## Documentation
 
-Full documentation lives in the
-[multiflexi-doc](https://github.com/VitexSoftware/multiflexi-doc-en) project and
-at [multiflexi.eu](https://multiflexi.eu/).
+- Local implementation and operations notes: [`doc/`](doc/)
+- Full project documentation: [multiflexi-doc](https://github.com/VitexSoftware/multiflexi-doc-en)
+- Product site: [multiflexi.eu](https://multiflexi.eu/)
 
 ## License
 
