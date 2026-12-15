@@ -198,7 +198,7 @@ WebPage::singleton()->setBreadcrumb([
 WebPage::singleton()->addItem(new PageTop($runTemplate->getRecordName().' '._('Configuration')));
 
 // Add panels
-$appPanel = new ApplicationPanel($app, new RunTemplatePanel($runTemplate));
+$appPanel = new ApplicationPanel($app, [new RunTemplateFlows((int) $runTemplate->getMyKey()), new RunTemplatePanel($runTemplate)]);
 
 WebPage::singleton()->container->addItem(new CompanyPanel($companies, $appPanel));
 

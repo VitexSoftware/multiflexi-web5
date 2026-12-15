@@ -147,6 +147,7 @@ class MainMenu extends \Ease\Html\DivTag
             'eventsources.php' => '📡 '._('Event Sources'),
             'eventrule.php' => '📏 '._('New Event Rule'),
             'eventrules.php' => '📏 '._('Event Rules'),
+            'flows.php' => '🔀 '._('Flows'),
         ];
         $nav->addDropDownMenu('⚡ '._('Events'), $eventsMenu);
     }

@@ -523,6 +523,7 @@ if ($expectingStart) {
     ], ['id' => 'job-wait-spinner', 'class' => 'text-center my-4']);
 }
 
+$panelContent[] = new JobFlowProvenance((int) $jobber->getMyKey());
 $panelContent[] = new JobInfo($jobber);
 $panelContent[] = $outputTabs;
 
