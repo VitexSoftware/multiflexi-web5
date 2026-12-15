@@ -228,7 +228,7 @@ EOD);
             $canceller = new \MultiFlexi\Job($jobID);
             $canceller->deleteFromSQL();
 
-            WebPage::singleton()->container->addItem(new \Ease\TWB5\Label('success', _('Job Canceled')));
+            WebPage::singleton()->container->addItem(new \Ease\TWB5\Alert('success', _('Job Canceled')));
 
             WebPage::singleton()->container->addItem(new \Ease\TWB5\LinkButton('queue.php', sprintf(_('remaining %d 🏁 jobs scheduled'), $scheduler->listingQuery()->count()), 'info btn-large'));
         } else {

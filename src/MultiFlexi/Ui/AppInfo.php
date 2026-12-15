@@ -15,7 +15,7 @@ declare(strict_types=1);
 
 namespace MultiFlexi\Ui;
 
-use Ease\TWB5\Label;
+use Ease\TWB5\Alert;
 use Ease\TWB5\LinkButton;
 use MultiFlexi\Application;
 use MultiFlexi\Conffield;
@@ -45,7 +45,7 @@ class AppInfo extends \Ease\Html\DivTag
             new \Ease\Html\DivTag($description, ['style' => 'color: white;']),
             new \Ease\Html\DivTag(new \Ease\Html\ATag($app->getDataValue('homepage'), $app->getDataValue('homepage'))),
             new \Ease\Html\DivTag(new AppLogo($app), ['style' => 'margin: auto;  width: 90%;  padding: 10px;']),
-            new Label($app->getDataValue('enabled') ? 'success' : 'danger', $app->getDataValue('enabled') ? _('Enabled') : _('Disabled'), ['style' => 'text-align: center; text-shadow: 1px 1px 2px white;']),
+            new Alert($app->getDataValue('enabled') ? 'success' : 'danger', $app->getDataValue('enabled') ? _('Enabled') : _('Disabled'), ['style' => 'text-align: center; text-shadow: 1px 1px 2px white;']),
             new \Ease\Html\DivTag($app->getDataValue('enabled') ? $app->getDataValue('executable') : $app->getDataValue('deploy'), ['style' => 'font: 1.3rem Inconsolata, monospace; text-shadow: 0 0 5px #C8C8C8; color: white;']),
         ], 'md', ['style' => 'background-color: black; background-image: radial-gradient( rgba(250, 250, 250, 0.75), black 120% ); padding: 6px;']);
         //        $mainRow->addColumn(4, new AppLaunchForm($app, $companyId));
