@@ -21,12 +21,12 @@ namespace MultiFlexi\Ui;
 class TasksTable extends \Ease\Html\DivTag
 {
     private static array $stateBadge = [
-        'fulfilled' => ['success', '✅'],
-        'fulfilled_late' => ['warning', '⏰'],
-        'failed' => ['danger', '❌'],
-        'missed' => ['secondary', '🕳️'],
-        'open' => ['info', '🔵'],
-        'running' => ['primary', '▶️'],
+        'fulfilled' => ['success', '<i class="fas fa-circle-check"></i>'],
+        'fulfilled_late' => ['warning', '<i class="fas fa-clock"></i>'],
+        'failed' => ['danger', '<i class="fas fa-circle-xmark"></i>'],
+        'missed' => ['secondary', '<i class="fas fa-ban"></i>'],
+        'open' => ['info', '<i class="fas fa-play"></i>'],
+        'running' => ['primary', '<i class="fas fa-spinner"></i>'],
     ];
     /**
      * Row tint per state. Bootstrap's table-* variants keep a fixed light
@@ -112,7 +112,7 @@ EOD,)
 
                 // RunTemplate link
                 if ($task['runtemplate_id'] && $task['rt_name']) {
-                    $rtLink = new \Ease\Html\ATag('runtemplate.php?id='.$task['runtemplate_id'], '⚗️ '.htmlspecialchars($task['rt_name']));
+                    $rtLink = new \Ease\Html\ATag('runtemplate.php?id='.$task['runtemplate_id'], '<i class="fas fa-flask"></i> '.htmlspecialchars($task['rt_name']));
                 } elseif ($task['runtemplate_id']) {
                     $rtLink = new \Ease\Html\SpanTag('#'.$task['runtemplate_id'], ['class' => 'text-muted']);
                 } else {
@@ -123,11 +123,11 @@ EOD,)
                 $parts = [];
 
                 if ($task['company_name']) {
-                    $parts[] = '🏢 '.htmlspecialchars($task['company_name']);
+                    $parts[] = '<i class="fas fa-building"></i> '.htmlspecialchars($task['company_name']);
                 }
 
                 if ($task['app_name']) {
-                    $parts[] = '🧩 '.htmlspecialchars($task['app_name']);
+                    $parts[] = '<i class="fas fa-puzzle-piece"></i> '.htmlspecialchars($task['app_name']);
                 }
 
                 $companyApp = $parts ? implode(' / ', $parts) : '—';
@@ -135,7 +135,7 @@ EOD,)
                 // Window
                 $ws = $task['window_start'] ? (new \DateTime($task['window_start']))->format('m-d H:i') : '—';
                 $we = $task['window_end'] ? (new \DateTime($task['window_end']))->format('m-d H:i') : '—';
-                $window = new \Ease\Html\SpanTag($ws.' → '.$we, ['class' => 'text-nowrap small']);
+                $window = new \Ease\Html\SpanTag($ws.' '._('until').' '.$we, ['class' => 'text-nowrap small']);
 
                 // Deadline
                 $dl = $task['deadline'] ? (new \DateTime($task['deadline']))->format('m-d H:i') : '—';
@@ -148,7 +148,7 @@ EOD,)
                 if ($task['fulfilled_by_job_id']) {
                     $fulfilledAt = $task['fulfilled_at'] ? (new \DateTime($task['fulfilled_at']))->format('H:i:s') : '';
                     $fulfilledCell = new \Ease\Html\DivTag([
-                        new \Ease\Html\ATag('job.php?id='.$task['fulfilled_by_job_id'], '🏁 #'.$task['fulfilled_by_job_id']),
+                        new \Ease\Html\ATag('job.php?id='.$task['fulfilled_by_job_id'], '<i class="fas fa-flag-checkered"></i> #'.$task['fulfilled_by_job_id']),
                         new \Ease\Html\SpanTag(' '.$fulfilledAt, ['class' => 'text-muted small d-block']),
                     ]);
                 } else {

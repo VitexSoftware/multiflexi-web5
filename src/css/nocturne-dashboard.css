@@ -1,3 +1,7 @@
+/* Hallmark · checked: 2026-12-11 · genre: modern-minimal (inferred) · shape: app screen
+ * floor: 0 FAIL · fixed: 4 (48, 67) · reflex: 0 · notes: 10 (24b)
+ * built: the project · redesign: polish · v2.0.0 */
+
 /* Nocturne dashboard (main.php) — layout and components. Tokens: nocturne.css */
 
 .nc-page { display: flex; flex-direction: column; gap: calc(var(--space-8) * 1.5); max-width: 1440px; margin: 0 auto; padding: var(--space-8) 0; }
@@ -10,7 +14,7 @@
 .nc-inline { display: flex; align-items: baseline; gap: var(--space-4); flex-wrap: wrap; }
 
 .nc-header { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6); flex-wrap: wrap; }
-.nc-kicker { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); }
+.nc-kicker { font-size: 11px; color: var(--color-accent); }
 .nc-title { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 500; }
 .nc-kpis { display: flex; flex-wrap: wrap; gap: var(--space-4) calc(var(--space-8) * 1.5); }
 .nc-kpi { display: flex; flex-direction: column; gap: 2px; }
@@ -55,7 +59,7 @@ a.nc-issue-app:hover, a.nc-issue-app:focus-visible { color: var(--color-text); t
 
 /* Chart + spiral row */
 .nc-row { display: flex; gap: var(--space-4); align-items: stretch; flex-wrap: wrap; }
-.nc-panel { background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
+.nc-panel { background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; color: var(--color-text); }
 .nc-panel-wide { flex: 2 1 420px; }
 .nc-panel-narrow { flex: 1 1 260px; }
 .nc-chart { display: grid; grid-template-columns: 28px 1fr; gap: var(--space-3); }
@@ -72,7 +76,7 @@ a.nc-issue-app:hover, a.nc-issue-app:focus-visible { color: var(--color-text); t
 .nc-bar-col:hover .nc-seg, .nc-bar-col:focus-visible .nc-seg { opacity: 0.8; }
 .nc-tip { display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 10;
   min-width: 130px; padding: var(--space-2) var(--space-3); background: var(--color-neutral-900); color: var(--color-text);
-  border: 1px solid var(--color-divider); border-radius: var(--radius-sm); box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  border: 1px solid var(--color-divider); border-radius: var(--radius-sm); box-shadow: var(--shadow-pop);
   font-size: 12px; line-height: 1.5; white-space: nowrap; pointer-events: none; flex-direction: column; }
 .nc-tip-left { left: 0; transform: none; }
 .nc-tip-right { left: auto; right: 0; transform: none; }
@@ -97,9 +101,9 @@ a.nc-issue-app:hover, a.nc-issue-app:focus-visible { color: var(--color-text); t
 .nc-queue-filter { width: 220px; }
 .nc-table-panel { padding: var(--space-2) var(--space-4); }
 .nc-queue { margin: 0; font-size: 13px; min-width: 860px; }
-.nc-queue th { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-neutral-400); font-weight: 500; }
+.nc-queue th { font-size: 11px; color: var(--color-neutral-400); font-weight: 500; }
 .nc-queue td { vertical-align: middle; }
-.nc-group-head td { padding: var(--space-6) var(--space-2) var(--space-2); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); border-bottom: 0; }
+.nc-group-head td { padding: var(--space-6) var(--space-2) var(--space-2); font-size: 11px; color: var(--color-accent); border-bottom: 0; }
 .nc-group-head .nc-group-count { letter-spacing: 0; text-transform: none; margin-left: 6px; }
 .nc-stack { display: flex; flex-direction: column; }
 .nc-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; padding: 3px 10px; border-radius: 6px; background: var(--color-neutral-800); color: var(--color-neutral-100); white-space: nowrap; }
@@ -111,7 +115,7 @@ a.nc-issue-app:hover, a.nc-issue-app:focus-visible { color: var(--color-text); t
   font-size: 10px; font-weight: 500; flex-shrink: 0; }
 .nc-app-ico { width: 24px; height: 24px; object-fit: contain; border-radius: 6px; flex: none; }
 .nc-app-ico.nc-round { width: 20px; height: 20px; border-radius: 50%; }
-.nc-chip-ico.nc-round { width: 20px; height: 20px; border-radius: 50%; background: var(--color-neutral-800); color: var(--color-text); font-size: 9px; }
+.nc-chip-ico.nc-round { width: 20px; height: 20px; border-radius: 50%; background: transparent; color: var(--color-text); font-size: 9px; }
 .nc-empty { padding: var(--space-8); text-align: center; font-size: 13px; color: var(--color-neutral-500); }
 .nc-foot { text-align: right; }
 
@@ -178,5 +182,5 @@ a.nc-issue-app:hover, a.nc-issue-app:focus-visible { color: var(--color-text); t
 .nc-detail-list { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-3) var(--space-6); margin: 0; font-size: 14px; }
 .nc-detail-list dt { color: var(--color-neutral-400); font-weight: 400; }
 .nc-detail-list dd { margin: 0; overflow-wrap: anywhere; }
-.nc-detail-sub { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); margin: var(--space-8) 0 var(--space-3); }
+.nc-detail-sub { font-size: 12px; color: var(--color-accent); margin: var(--space-8) 0 var(--space-3); }
 .nc-detail-pre { margin: 0; padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-neutral-900); color: var(--color-neutral-200); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -158,7 +158,7 @@ WebPage::singleton()->setBreadcrumb([
     _('Applications') => 'apps.php',
     _('Application').': '.$apps->getRecordName() => '',
 ]);
-WebPage::singleton()->addItem(new PageTop('🧩 '.$apps->getRecordName() ? trim(_('Application').' '.$apps->getRecordName()) : $instanceName));
+WebPage::singleton()->addItem(new PageTop('<i class="fas fa-puzzle-piece"></i> '.$apps->getRecordName() ? trim(_('Application').' '.$apps->getRecordName()) : $instanceName));
 $instanceRow = new Row();
 $instanceRow->addColumn(4, new AppEditorForm($apps));
 // if (array_key_exists('company', $_SESSION) && is_null($_SESSION['company']) === false) {
@@ -183,7 +183,7 @@ $jobList = new Table();
 $jobList->addRowHeaderColumns([_('Job ID'), _('Company'), _('Launch time'), _('Exit Code'), _('Launched by')]);
 
 foreach ($jobs as $job) {
-    $job['id'] = new ATag('job.php?id='.$job['id'], '🏁 '.$job['id']);
+    $job['id'] = new ATag('job.php?id='.$job['id'], '<i class="fas fa-flag-checkered"></i> '.$job['id']);
     $job['company_id'] = new ATag('company.php?id='.$job['company_id'], $job['name']);
     unset($job['name']);
     $job['launched_by'] = new ATag('user.php?id'.$job['launched_by'], $job['login']);

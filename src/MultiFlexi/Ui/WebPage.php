@@ -88,14 +88,14 @@ class WebPage extends \Ease\TWB5\WebPage
 
         $this->addCSS(<<<'CSS'
                         body { background-color: var(--color-bg, #f0f2f5); color: var(--color-text, #343a40); font-family: var(--font-body), 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-                        .card { transition: all 0.3s cubic-bezier(.25,.8,.25,1); border-radius: 8px; border: none; }
+                        .card { transition: box-shadow 0.3s cubic-bezier(.25,.8,.25,1); border-radius: 8px; border: none; }
                         .card:hover { box-shadow: 0 14px 28px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.1) !important; }
-                        .img-thumbnail { border-radius: 12px; transition: transform 0.3s ease; }
-                        .img-thumbnail:hover { transform: scale(1.05); }
+                        .img-thumbnail { border-radius: 12px; transition: box-shadow 0.3s ease; }
+                        .img-thumbnail:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
                         .nav-tabs { border-bottom: 2px solid #dee2e6; margin-bottom: 20px; }
                         .nav-link { font-weight: 500; color: #6c757d; border: none !important; padding: 12px 20px; }
                         .nav-link.active { color: #007bff !important; border-bottom: 3px solid #007bff !important; background: transparent !important; }
-                        .btn { border-radius: 6px; font-weight: 500; transition: all 0.2s; }
+                        .btn { border-radius: 6px; font-weight: 500; transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s; }
                         .btn.mf-entity-link {
                             display: inline-flex;
                             align-items: center;
@@ -133,7 +133,7 @@ class WebPage extends \Ease\TWB5\WebPage
                         }
                         .btn-outline-danger:hover { transform: translateY(-2px); box-shadow: 0 4px 6px rgba(220, 53, 69, 0.2); }
                         .application-metadata h3 { color: var(--color-text, #343a40); font-weight: 700; }
-                        .table thead th { border-top: none; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; color: #8898aa; border-bottom: 1px solid var(--color-divider, #e9ecef); }
+                        .table thead th { border-top: none; font-size: 0.75rem; color: #8898aa; border-bottom: 1px solid var(--color-divider, #e9ecef); }
                         .table td { vertical-align: middle; }
                         .shadow-sm { box-shadow: 0 .125rem .25rem rgba(0,0,0,.075)!important; }
 
@@ -144,6 +144,9 @@ class WebPage extends \Ease\TWB5\WebPage
                             100%     { transform: rotate(360deg); }
                         }
                         .hourglass-spin { display: inline-block; animation: hourglass-flip 3s ease-in-out infinite; }
+                        @media (prefers-reduced-motion: reduce) {
+                            .hourglass-spin { animation: none; }
+                        }
 
                         /* ── Main navbar ─────────────────────────────────────────── */
                         .mf-navbar {
@@ -366,8 +369,6 @@ class WebPage extends \Ease\TWB5\WebPage
                             color: #ffffff !important;
                             border-color: rgba(255,255,255,0.10);
                             font-size: 0.74rem;
-                            letter-spacing: 0.06em;
-                            text-transform: uppercase;
                             font-weight: 600;
                             padding: 0.65rem 0.8rem;
                             white-space: nowrap;
@@ -417,7 +418,7 @@ class WebPage extends \Ease\TWB5\WebPage
                             color: var(--color-neutral-200, #344055);
                             box-shadow: none;
                             font-weight: 500;
-                            transition: all 0.15s ease;
+                            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
                         }
                         .dt-buttons .btn:hover { background: var(--color-neutral-900, #eef2ff); border-color: var(--color-accent, #8ba3cc); color: var(--color-text, #1e2d4a); }
                         .dt-buttons .btn.active, .dt-buttons .btn:active { background: var(--color-accent-800, #1e2d4a) !important; color: #fff !important; border-color: var(--color-accent, #1e2d4a) !important; }
@@ -459,9 +460,7 @@ class WebPage extends \Ease\TWB5\WebPage
                             background-color: var(--color-accent-900, #1e2d4a) !important;
                             box-shadow: none !important;
                             color: #ffffff !important;
-                            text-transform: uppercase;
                             font-size: 0.73rem;
-                            letter-spacing: 0.07em;
                             border: none;
                             padding: 0.6rem 0.8rem;
                             font-weight: 600;

@@ -82,30 +82,30 @@ class DashboardRecentJobsTable extends \Ease\Html\DivTag
                                 // Has schedule entry - waiting in queue
                                 $queuePosition = $scheduledCounts[$job['id']] ?? '?';
                                 $totalInQueue = \count($scheduledCounts);
-                                $statusBadge = new \Ease\TWB5\Badge(sprintf('📅 #%s/%s %s', $queuePosition, $totalInQueue, _('in queue')), 'info');
+                                $statusBadge = new \Ease\TWB5\Badge(sprintf('<i class="fas fa-calendar-days"></i> #%s/%s %s', $queuePosition, $totalInQueue, _('in queue')), 'info');
                             } else {
                                 // No schedule entry - orphaned job (queue was cleared) - make it clickable
-                                $orphanedLink = new \Ease\Html\ATag('reschedule.php?job_id='.$job['id'], '⚠️ '._('Orphaned'), ['class' => 'badge text-bg-warning', 'style' => 'text-decoration: none;', 'title' => _('Click to re-schedule this job')]);
+                                $orphanedLink = new \Ease\Html\ATag('reschedule.php?job_id='.$job['id'], '<i class="fas fa-triangle-exclamation"></i> '._('Orphaned'), ['class' => 'badge text-bg-warning', 'style' => 'text-decoration: none;', 'title' => _('Click to re-schedule this job')]);
                                 $statusBadge = $orphanedLink;
                             }
                         }
                     } elseif ((int) $job['exitcode'] === 0) {
-                        $statusBadge = new \Ease\TWB5\Badge('✓ '._('Success'), 'success');
+                        $statusBadge = new \Ease\TWB5\Badge('<i class="fas fa-check"></i> '._('Success'), 'success');
                     } else {
                         $exitCodeDescription = $this->exitCodeDescription((int) $job['app_id'], $job['exitcode']);
-                        $statusBadge = new \Ease\TWB5\Badge('✗ '._('Failed').' ('.$job['exitcode'].')', 'danger', '' !== $exitCodeDescription ? ['title' => $exitCodeDescription] : []);
+                        $statusBadge = new \Ease\TWB5\Badge('<i class="fas fa-xmark"></i> '._('Failed').' ('.$job['exitcode'].')', 'danger', '' !== $exitCodeDescription ? ['title' => $exitCodeDescription] : []);
                     }
 
                     // Create links with emoticons
                     $appLink = $job['app_id'] && $job['app_name']
-                        ? new \Ease\Html\ATag('app.php?id='.$job['app_id'], '🧩 '.$job['app_name'])
+                        ? new \Ease\Html\ATag('app.php?id='.$job['app_id'], '<i class="fas fa-puzzle-piece"></i> '.$job['app_name'])
                         : '-';
                     $companyLink = $job['company_id'] && $job['company_name']
-                        ? new \Ease\Html\ATag('company.php?id='.$job['company_id'], '🏢 '.$job['company_name'])
+                        ? new \Ease\Html\ATag('company.php?id='.$job['company_id'], '<i class="fas fa-building"></i> '.$job['company_name'])
                         : '-';
 
                     if ($job['runtemplate_id'] && $job['runtemplate_name']) {
-                        $runtemplateLink = new \Ease\Html\ATag('runtemplate.php?id='.$job['runtemplate_id'], '⚗️️ '.$job['runtemplate_name']);
+                        $runtemplateLink = new \Ease\Html\ATag('runtemplate.php?id='.$job['runtemplate_id'], '<i class="fas fa-flask"></i> '.$job['runtemplate_name']);
                     } elseif ($job['runtemplate_id']) {
                         // RunTemplate was deleted but job still references it
                         $runtemplateLink = new \Ease\Html\SpanTag('#'.$job['runtemplate_id'].' '._('(deleted)'), ['class' => 'text-muted']);
@@ -116,7 +116,7 @@ class DashboardRecentJobsTable extends \Ease\Html\DivTag
                     // User display with type icon
                     if ($job['launched_by'] && $job['user_login']) {
                         $isWebUser = (bool) $job['user_enabled'];
-                        $userIcon = $isWebUser ? '👤' : '🖥️'; // Web user vs CLI/OS user
+                        $userIcon = $isWebUser ? '<i class="fas fa-user"></i>' : '<i class="fas fa-display"></i>'; // Web user vs CLI/OS user
                         $userName = trim($job['firstname'].' '.$job['lastname']) ?: $job['user_login'];
                         $userLink = new \Ease\Html\ATag('user.php?id='.$job['launched_by'], $userIcon.' '.$userName);
                     } else {
@@ -124,7 +124,7 @@ class DashboardRecentJobsTable extends \Ease\Html\DivTag
                     }
 
                     $table->addRowColumns([
-                        new \Ease\Html\ATag('job.php?id='.$job['id'], '🏁 '.$job['id']),
+                        new \Ease\Html\ATag('job.php?id='.$job['id'], '<i class="fas fa-flag-checkered"></i> '.$job['id']),
                         $appLink,
                         $companyLink,
                         $runtemplateLink,

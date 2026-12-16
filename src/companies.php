@@ -75,10 +75,10 @@ if (empty($accessibleCompanyIds)) {
         $companyColumns['name'] = new \Ease\Html\ATag('company.php?id='.$companyId, $companyInfo['name']);
         $companyColumns['ic'] = $companyInfo['ic'];
 
-        $companyColumns['setup'] = new \Ease\TWB5\LinkButton('companysetup.php?id='.$companyId, '🛠️&nbsp;'._('Setup'), 'secondary btn-lg w-100 ', ['title' => _('Setup company'), 'id' => 'setupcompanybutton']);
-        $companyColumns['tasks'] = new \Ease\TWB5\LinkButton('tasks.php?company_id='.$companyId, '🔧&nbsp;'._('Tasks'), 'secondary btn-lg w-100', ['title' => _('View tasks'), 'id' => 'taskcompanybutton']);
-        $companyColumns['apps'] = new \Ease\TWB5\LinkButton('companyapps.php?company_id='.$companyId, '📌&nbsp;'._('Applications'), 'secondary btn-lg w-100', ['title' => _('View applications'), 'id' => 'appscompanybutton']);
-        $companyColumns['delete'] = new \Ease\TWB5\LinkButton('companydelete.php?id='.$companyId, '☠️&nbsp;'._('Delete'), 'danger', ['title' => _('Delete company'), 'id' => 'deletecompanybutton']);
+        $companyColumns['setup'] = new \Ease\TWB5\LinkButton('companysetup.php?id='.$companyId, '<i class="fas fa-wrench"></i>&nbsp;'._('Setup'), 'secondary btn-lg w-100 ', ['title' => _('Setup company'), 'id' => 'setupcompanybutton']);
+        $companyColumns['tasks'] = new \Ease\TWB5\LinkButton('tasks.php?company_id='.$companyId, '<i class="fas fa-screwdriver-wrench"></i>&nbsp;'._('Tasks'), 'secondary btn-lg w-100', ['title' => _('View tasks'), 'id' => 'taskcompanybutton']);
+        $companyColumns['apps'] = new \Ease\TWB5\LinkButton('companyapps.php?company_id='.$companyId, '<i class="fas fa-thumbtack"></i>&nbsp;'._('Applications'), 'secondary btn-lg w-100', ['title' => _('View applications'), 'id' => 'appscompanybutton']);
+        $companyColumns['delete'] = new \Ease\TWB5\LinkButton('companydelete.php?id='.$companyId, '<i class="fas fa-trash-can"></i>&nbsp;'._('Delete'), 'danger', ['title' => _('Delete company'), 'id' => 'deletecompanybutton']);
 
         $companyTable->addRowColumns($companyColumns);
     }

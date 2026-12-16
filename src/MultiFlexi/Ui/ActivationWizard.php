@@ -69,9 +69,14 @@ class ActivationWizard extends \Ease\Html\DivTag
             WebPage::singleton()->addCSS(<<<'EOD'
 
 .tag-badge {
-    transition: all 0.3s ease-in-out;
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
     cursor: pointer;
     position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tag-badge { transition: none; animation: none !important; }
+    .tag-badge:hover, .tag-badge.badge-primary { transform: none !important; }
 }
 
 .tag-badge.badge-primary {

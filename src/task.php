@@ -96,7 +96,7 @@ $addInfo = static function (\Ease\Html\DivTag $container, string $label, $value)
 };
 
 $addInfo($infoRows, _('State'), new \Ease\TWB5\Badge($icon.' '._($state), $badgeType));
-$addInfo($infoRows, _('Window'), ($windowStart ? $windowStart->format('Y-m-d H:i:s') : '—').' → '.($windowEnd ? $windowEnd->format('Y-m-d H:i:s') : '—'));
+$addInfo($infoRows, _('Window'), ($windowStart ? $windowStart->format('Y-m-d H:i:s') : '—').' '._('until').' '.($windowEnd ? $windowEnd->format('Y-m-d H:i:s') : '—'));
 $addInfo($infoRows, _('Deadline'), new \Ease\Html\SpanTag($deadline ? $deadline->format('Y-m-d H:i:s') : '—', $deadlineMissed ? ['class' => 'text-danger fw-bold'] : []));
 $addInfo($infoRows, _('Attempts'), (string) $task->getDataValue('attempts'));
 

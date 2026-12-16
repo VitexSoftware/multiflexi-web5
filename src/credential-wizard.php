@@ -162,7 +162,12 @@ WebPage::singleton()->addCss(<<<'EOD'
 }
 
 .credential-wizard .card {
-    transition: all 0.3s ease;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .credential-wizard .card { transition: none; }
+    .credential-wizard .card:hover { transform: none; }
 }
 
 .credential-wizard .card:hover {

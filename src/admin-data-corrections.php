@@ -199,7 +199,7 @@ if (!empty($recentActivity)) {
         $activityTable->addRowColumns([
             $activity['login'],
             $fieldDisplayName,
-            \Ease\Functions::truncateString($activity['current_value'], 20).' → '.
+            \Ease\Functions::truncateString($activity['current_value'], 20).'<br>'.
             \Ease\Functions::truncateString($activity['requested_value'], 20),
             $statusBadge,
             $activity['reviewer_login'],

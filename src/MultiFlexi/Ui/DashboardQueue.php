@@ -148,15 +148,15 @@ class DashboardQueue extends \Ease\Html\DivTag
             : $day->format('D j. n.');
 
         if ($diff < 0) {
-            return _('Overdue').' · '.$formatted;
+            return _('Overdue').' '.$formatted;
         }
 
         if ($diff === 0) {
-            return _('Today').' · '.$formatted;
+            return _('Today').' '.$formatted;
         }
 
         if ($diff === 1) {
-            return _('Tomorrow').' · '.$formatted;
+            return _('Tomorrow').' '.$formatted;
         }
 
         return ucfirst((string) $formatted);

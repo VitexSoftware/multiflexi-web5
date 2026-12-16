@@ -162,7 +162,7 @@ class EnvironmentEditor extends \Ease\Html\TableTag
     font-weight: 600;
 }
 .env-row {
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 .env-row:hover {
     background-color: #f8f9fa !important;
@@ -173,7 +173,7 @@ class EnvironmentEditor extends \Ease\Html\TableTag
     border-bottom: 1px dashed #dee2e6;
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 .editable:hover {
     background-color: #fff3cd;
@@ -204,6 +204,11 @@ class EnvironmentEditor extends \Ease\Html\TableTag
 }
 .environment-editor-table thead th:last-child {
     width: 3em;
+}
+@media (prefers-reduced-motion: reduce) {
+    .env-row, .editable, .edit-hint, .btn-env-delete { transition: none; }
+    .env-row:hover { transform: none; }
+    .btn-env-delete:hover { transform: none; }
 }
 CSS);
 

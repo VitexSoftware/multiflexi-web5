@@ -346,7 +346,12 @@ WebPage::singleton()->addCss(<<<'EOD'
 }
 
 .activation-wizard .card {
-    transition: all 0.3s ease;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .activation-wizard .card { transition: none; }
+    .activation-wizard .card:hover { transform: none; }
 }
 
 .activation-wizard .card:hover {

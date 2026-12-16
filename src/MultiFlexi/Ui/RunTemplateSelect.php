@@ -69,8 +69,8 @@ class RunTemplateSelect extends \Ease\Html\SelectTag
             .'<img src=\"" + escape(item.logo) + "\" height=36 width=36 '
             .'style=\"margin-right: 12px; flex-shrink: 0; object-fit: contain;\">'
             .'<div><strong>" + escape(item.name) + "</strong><br>'
-            .'<small style=\"color: #666;\">" + escape(item.app_name) + " · " + escape(item.company_name)'
-            .' + " · #" + escape(item.value) + "</small></div></div>"; '
+            .'<small style=\"color: #666;\">" + escape(item.app_name) + ", " + escape(item.company_name)'
+            .' + " (#" + escape(item.value) + ")" + "</small></div></div>"; '
             .'}';
 
         $this->selectize($selectizeProps, $this->optionData);

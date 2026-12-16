@@ -55,12 +55,12 @@ $filterBar = new \Ease\Html\DivTag(null, ['class' => 'mb-3 d-flex flex-wrap gap-
 $filterBar->addItem(new \Ease\Html\SpanTag(_('Filter:'), ['class' => 'fw-semibold me-1']));
 
 $pills = [
-    'all' => ['secondary', '📋 '._('All')],
-    'open' => ['info', '🔵 '._('Active')],
-    'fulfilled' => ['success', '✅ '._('Fulfilled')],
-    'fulfilled_late' => ['warning', '⏰ '._('Late')],
-    'failed' => ['danger', '❌ '._('Failed')],
-    'missed' => ['dark', '🕳️ '._('Missed')],
+    'all' => ['secondary', '<i class="fas fa-list"></i> '._('All')],
+    'open' => ['info', '<i class="fas fa-play"></i> '._('Active')],
+    'fulfilled' => ['success', '<i class="fas fa-circle-check"></i> '._('Fulfilled')],
+    'fulfilled_late' => ['warning', '<i class="fas fa-clock"></i> '._('Late')],
+    'failed' => ['danger', '<i class="fas fa-circle-xmark"></i> '._('Failed')],
+    'missed' => ['dark', '<i class="fas fa-ban"></i> '._('Missed')],
 ];
 
 foreach ($pills as $state => $pill) {

@@ -24,7 +24,7 @@ WebPage::singleton()->addItem(new PageTop(_('Runtemplates')));
 
 $buttonRow = new \Ease\TWB5\Row();
 $buttonRow->addColumn(12, [
-    new \Ease\TWB5\LinkButton('activation-wizard.php', '🧙 '._('Activation Wizard'), 'success btn-lg'),
+    new \Ease\TWB5\LinkButton('activation-wizard.php', '<i class="fas fa-wand-magic-sparkles"></i> '._('Activation Wizard'), 'success btn-lg'),
     '&nbsp;',
     new \Ease\Html\SmallTag(_('Use the wizard to easily activate an application in a company')),
 ]);

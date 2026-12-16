@@ -239,7 +239,12 @@ WebPage::singleton()->container->addItem(new CompanyPanel($companer, $contentCon
 WebPage::singleton()->addCSS(<<<'CSS'
 .app-card {
     cursor: pointer;
-    transition: all 0.2s;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-card { transition: none; }
+    .app-card:hover { transform: none; }
 }
 .app-card:hover {
     transform: translateY(-5px);
@@ -258,7 +263,7 @@ WebPage::singleton()->addCSS(<<<'CSS'
     cursor: pointer;
 }
 .tag-badge {
-    transition: all 0.3s ease-in-out;
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
     font-size: 0.75rem;
 }
 .app-detail-link {

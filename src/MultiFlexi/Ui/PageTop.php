@@ -37,7 +37,7 @@ class PageTop extends \Ease\Html\DivTag
         parent::__construct();
 
         if (null !== $pageTitle) {
-            WebPage::singleton()->setPageTitle($pageTitle);
+            WebPage::singleton()->setPageTitle(trim(strip_tags((string) $pageTitle)));
         }
 
         $body = WebPage::singleton()->body;

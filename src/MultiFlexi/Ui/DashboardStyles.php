@@ -50,8 +50,6 @@ class DashboardStyles
             }
             .card-title {
                 font-size: 0.9rem;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
                 margin-bottom: 0.5rem;
                 opacity: 0.9;
             }

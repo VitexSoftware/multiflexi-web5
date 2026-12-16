@@ -60,7 +60,7 @@ class DashboardCompanyGrid extends \Ease\Html\DivTag
 
                 foreach ($runTemplates as $runTemplateId => $n) {
                     $label = $labels[$runTemplateId] ?? '#'.$runTemplateId;
-                    $issues .= '<div class="nc-issue"><i class="bi bi-exclamation-circle nc-fail-text"></i>'
+                    $issues .= '<div class="nc-issue"><i class="fas fa-exclamation-circle nc-fail-text"></i>'
                         .'<a href="runtemplate.php?id='.(int) $runTemplateId.'" class="nc-issue-app" title="'.htmlspecialchars(sprintf(_('Open run template %s'), $label)).'">'.htmlspecialchars($label).'</a>'
                         .'<span class="nc-fail-text">'.$n.'×</span></div>';
                 }

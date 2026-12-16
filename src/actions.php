@@ -53,7 +53,7 @@ WebPage::singleton()->setBreadcrumb([
     _('RunTemplate').': '.$runTemplater->getRecordName() => $runTemplater->getLink(),
     _('Actions') => '',
 ]);
-WebPage::singleton()->addItem(new PageTop('🛠 '.$runTemplater->getRecordName()));
+WebPage::singleton()->addItem(new PageTop('<i class="fas fa-wrench"></i> '.$runTemplater->getRecordName()));
 
 $periodcalTaskInfo = $runTemplater->getData();
 
@@ -74,7 +74,7 @@ $jobtempform->addItem(new \Ease\Html\InputHiddenTag('app', $periodcalTaskInfo['a
 $jobtempform->addItem(new \Ease\Html\InputHiddenTag('company_id', $periodcalTaskInfo['company_id']));
 $jobtempform->addItem(new \Ease\Html\InputHiddenTag('interval', $periodcalTaskInfo['interv']));
 $jobtempform->addItem($appPanel);
-$jobtempform->addItem(new \Ease\TWB5\SubmitButton('🍏 '._('Apply'), 'primary btn-lg w-100', ['title' => _('Apply changes'), 'id' => 'actionsbutton']));
+$jobtempform->addItem(new \Ease\TWB5\SubmitButton('<i class="fas fa-check"></i> '._('Apply'), 'primary btn-lg w-100', ['title' => _('Apply changes'), 'id' => 'actionsbutton']));
 
 WebPage::singleton()->container->addItem(new CompanyPanel(new \MultiFlexi\Company($periodcalTaskInfo['company_id']), $jobtempform));
 

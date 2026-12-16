@@ -109,7 +109,7 @@ if (WebPage::isPosted() || $when === 'now') {
     $panel = new \Ease\TWB5\Panel(_('Re-schedule Orphaned Job'), 'warning');
 
     $panel->addItem(new \Ease\TWB5\Alert('warning', [
-        '⚠️ ',
+        '<i class="fas fa-triangle-exclamation"></i> ',
         _('This job has not been executed yet and does not have its place in the execution queue. This can happen when the schedule queue is manually cleared or due to system errors.'),
     ]));
 
@@ -136,9 +136,9 @@ if (WebPage::isPosted() || $when === 'now') {
     $panel->addItem($form);
 
     $quickButtons = new \Ease\TWB5\Row();
-    $quickButtons->addColumn(4, new \Ease\TWB5\LinkButton('reschedule.php?job_id='.$jobID.'&when=now', '⚡ '._('Schedule Immediately'), 'success w-100'));
-    $quickButtons->addColumn(4, new \Ease\TWB5\LinkButton('reschedule.php?job_id='.$jobID.'&when='.date('Y-m-d H:i:s', strtotime('+1 hour')), '🕐 '._('Schedule in 1 Hour'), 'info w-100'));
-    $quickButtons->addColumn(4, new \Ease\TWB5\LinkButton('reschedule.php?job_id='.$jobID.'&when='.date('Y-m-d H:i:s', strtotime('+1 day')), '📅 '._('Schedule Tomorrow'), 'info w-100'));
+    $quickButtons->addColumn(4, new \Ease\TWB5\LinkButton('reschedule.php?job_id='.$jobID.'&when=now', '<i class="fas fa-bolt"></i> '._('Schedule Immediately'), 'success w-100'));
+    $quickButtons->addColumn(4, new \Ease\TWB5\LinkButton('reschedule.php?job_id='.$jobID.'&when='.date('Y-m-d H:i:s', strtotime('+1 hour')), '<i class="fas fa-clock"></i> '._('Schedule in 1 Hour'), 'info w-100'));
+    $quickButtons->addColumn(4, new \Ease\TWB5\LinkButton('reschedule.php?job_id='.$jobID.'&when='.date('Y-m-d H:i:s', strtotime('+1 day')), '<i class="fas fa-calendar-days"></i> '._('Schedule Tomorrow'), 'info w-100'));
 
     WebPage::singleton()->container->addItem(new CompanyPanel(
         new \MultiFlexi\Company($appInfo['company_id']),

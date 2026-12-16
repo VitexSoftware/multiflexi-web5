@@ -41,7 +41,7 @@ class ConfFieldsForm extends SecureForm
 
         $this->addCSS(<<<'CSS'
             .conffields-group { margin-bottom: 1rem; }
-            .conffields-group .card-header { font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; color: #6c757d; }
+            .conffields-group .card-header { font-weight: 600; font-size: 0.85rem; color: #6c757d; }
             .conffields-value-group .card-header { color: #155724; background-color: #d4edda; }
             .conffields-flags-group .mb-3 { display: inline-block; margin-right: 1.5rem; vertical-align: top; }
 CSS);

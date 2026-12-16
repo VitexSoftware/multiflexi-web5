@@ -331,7 +331,7 @@ class UserDataCorrectionForm extends SecureForm
 
                 $requestItem = new \Ease\Html\DivTag([
                     new \Ease\Html\StrongTag($fieldDisplayName.': '),
-                    new \Ease\Html\SpanTag($request['current_value'].' → '.$request['requested_value']),
+                    new \Ease\Html\SpanTag($request['current_value'].'<br>'.$request['requested_value']),
                     ' ',
                     $statusBadge,
                     new \Ease\Html\SmallTag(' ('.date('M j, Y', strtotime($request['created_at'])).')', ['class' => 'text-muted']),
