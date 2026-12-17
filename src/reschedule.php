@@ -43,7 +43,10 @@ WebPage::singleton()->setBreadcrumb([
 WebPage::singleton()->addItem(new PageTop(_('Re-schedule Orphaned Job')));
 
 // Check if job has already started
-if ($jobber->getDataValue('begin')) {
+// A job given up because of an unavailable credential never ran and may be re-run
+$blocked = $jobber->isBlockedNeverExecuted();
+
+if ($jobber->getDataValue('begin') && !$blocked) {
     WebPage::singleton()->container->addItem(new \Ease\TWB5\Alert('warning', _('This job has already been executed and cannot be re-scheduled.')));
     WebPage::singleton()->container->addItem(new \Ease\TWB5\LinkButton('job.php?id='.$jobID, _('Back to Job'), 'info'));
     WebPage::singleton()->addItem(new PageBottom());
@@ -77,6 +80,10 @@ if (WebPage::isPosted() || $when === 'now') {
     $scheduledTime = $when ? new \DateTime($when, \MultiFlexi\DateTimeHelper::getConfiguredTimezone()) : \MultiFlexi\DateTimeHelper::createDateTime();
 
     try {
+        if ($blocked) {
+            $jobber->resetForRerun();
+        }
+
         // Re-schedule the job by creating a new schedule entry
         $scheduleId = $jobber->scheduleJobRun($scheduledTime);
 
@@ -110,7 +117,9 @@ if (WebPage::isPosted() || $when === 'now') {
 
     $panel->addItem(new \Ease\TWB5\Alert('warning', [
         '<i class="fas fa-triangle-exclamation"></i> ',
-        _('This job has not been executed yet and does not have its place in the execution queue. This can happen when the schedule queue is manually cleared or due to system errors.'),
+        $blocked
+            ? sprintf(_('This job was never executed: %s. It will run with its original environment.'), htmlspecialchars((string) $jobber->getDataValue('block_reason')))
+            : _('This job has not been executed yet and does not have its place in the execution queue. This can happen when the schedule queue is manually cleared or due to system errors.'),
     ]));
 
     $infoDiv = new \Ease\Html\DivTag();

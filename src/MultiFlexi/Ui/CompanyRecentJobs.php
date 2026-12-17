@@ -37,7 +37,7 @@ class CompanyRecentJobs extends \Ease\Html\DivTag
         // Application name in the UI language, then English, then as defined by the app
         $lang = substr(\Ease\Locale::$localeUsed ?? 'en_US', 0, 2);
         $query = (new \MultiFlexi\Job())->listingQuery()
-            ->select(['COALESCE(app_tr.name, app_tr_en.name, apps.name) AS appname', 'apps.uuid AS uuid', 'job.id', 'begin', 'exitcode', 'launched_by', 'job.executor', 'job.schedule_type', 'login', 'job.app_id AS app_id', 'runtemplate.id AS runtemplate_id', 'runtemplate.name AS runtemplate_name', 'schedule AS scheduled'], true)
+            ->select(['COALESCE(app_tr.name, app_tr_en.name, apps.name) AS appname', 'apps.uuid AS uuid', 'job.id', 'begin', 'exitcode', 'launched_by', 'job.executor', 'job.schedule_type', 'login', 'job.app_id AS app_id', 'runtemplate.id AS runtemplate_id', 'runtemplate.name AS runtemplate_name', 'schedule AS scheduled', 'job.block_reason'], true)
             ->leftJoin('apps ON apps.id = job.app_id')
             ->leftJoin('app_translations AS app_tr ON app_tr.app_id = apps.id AND app_tr.lang = ?', $lang)
             ->leftJoin('app_translations AS app_tr_en ON app_tr_en.app_id = apps.id AND app_tr_en.lang = ?', 'en')
@@ -86,13 +86,29 @@ class CompanyRecentJobs extends \Ease\Html\DivTag
                 $action = '<a class="btn btn-sm btn-outline-warning" href="schedule.php?cancel='.$jobId.'&templateid='.$templateId.'&app_id='.$appId.'&company_id='.$companyId.'">'.htmlspecialchars(_('Cancel')).'&nbsp;❌</a>';
             }
 
+            $reason = '';
+
+            if (!empty($job['block_reason'])) {
+                if ($job['exitcode'] === null) {
+                    // Deferred: waiting for the credential to become available again
+                    $reason = '<span class="badge text-bg-warning" title="'.htmlspecialchars((string) $job['block_reason']).'">🔒 '.htmlspecialchars(_('deferred')).'</span>';
+                } else {
+                    // Given up without ever running
+                    $reason = '<div class="nc-muted nc-small">🔒 '.htmlspecialchars((string) $job['block_reason']).'</div>';
+
+                    if ((int) $job['exitcode'] === 75) {
+                        $action = '<a class="btn btn-sm btn-warning" href="reschedule.php?job_id='.$jobId.'">'.htmlspecialchars(_('Re-run')).'&nbsp;♻️</a>';
+                    }
+                }
+            }
+
             $launcher = $job['launched_by']
                 ? '<a href="user.php?id='.(int) $job['launched_by'].'" class="nc-tag">'.htmlspecialchars((string) $job['login']).'</a>'
                 : '<span class="nc-tag">'.htmlspecialchars(_('Timer')).'</span>';
             $interval = trim(Scheduler::getIntervalEmoji(Scheduler::intervalToCode((string) $job['schedule_type'])).' '.($job['scheduled'] ?? ''));
 
             $rows .= '<tr>'
-                .'<td><a href="job.php?id='.$jobId.'" title="'.htmlspecialchars(_('Job Info')).'" class="nc-job-link">'.new ExitCode($job['exitcode'], ['style' => 'font-size: 0.95em; font-family: monospace;']).'<span class="nc-muted nc-num">#'.$jobId.'</span></a></td>'
+                .'<td><a href="job.php?id='.$jobId.'" title="'.htmlspecialchars(_('Job Info')).'" class="nc-job-link">'.new ExitCode($job['exitcode'], ['style' => 'font-size: 0.95em; font-family: monospace;']).'<span class="nc-muted nc-num">#'.$jobId.'</span></a>'.$reason.'</td>'
                 .'<td><a href="runtemplate.php?id='.$templateId.'" class="nc-entity"><img src="appimage.php?uuid='.htmlspecialchars((string) $job['uuid']).'" alt="" class="nc-app-icon nc-app-icon-sm">'
                 .'<span class="nc-stack"><span class="nc-plain">'.htmlspecialchars($template).'</span><span class="nc-muted nc-small">'.htmlspecialchars((string) $job['appname']).'</span></span></a></td>'
                 .'<td>'.$when.'</td>'
