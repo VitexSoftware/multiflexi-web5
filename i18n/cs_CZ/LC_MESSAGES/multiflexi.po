@@ -9184,3 +9184,18 @@ msgstr "Zobrazit prototyp přihlašovacích údajů"
 
 msgid "Used by credential types"
 msgstr "Používají typy přihlašovacích údajů"
+
+msgid "deferred"
+msgstr "odloženo"
+
+msgid "Re-run"
+msgstr "Spustit znovu"
+
+msgid "This job was never executed."
+msgstr "Tato úloha nebyla nikdy spuštěna."
+
+msgid "Re-run with the same environment"
+msgstr "Spustit znovu se stejným prostředím"
+
+msgid "This job was never executed: %s. It will run with its original environment."
+msgstr "Tato úloha nebyla nikdy spuštěna: %s. Poběží se svým původním prostředím."

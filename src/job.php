@@ -247,7 +247,7 @@ EOD);
 // Check if job was blocked by a failed credential availability check
 $blockedWarning = null;
 
-if (!empty($jobber->getDataValue('block_reason')) && !$jobber->getDataValue('exitcode')) {
+if (!empty($jobber->getDataValue('block_reason'))) {
     // Set by Job::reportCredentialBlocked() when a required credential fails
     // its availability check — the job never actually ran.
     $blockedWarning = new \Ease\TWB5\Alert('danger', [
@@ -255,6 +255,11 @@ if (!empty($jobber->getDataValue('block_reason')) && !$jobber->getDataValue('exi
         new \Ease\Html\PTag($jobber->getDataValue('block_reason')),
         new \Ease\Html\PTag(sprintf(_('Last blocked at: %s'), $jobber->getDataValue('blocked_at'))),
     ], ['style' => 'border-left: 5px solid #dc3545;']);
+
+    if ($jobber->isBlockedNeverExecuted()) {
+        $blockedWarning->addItem(new \Ease\Html\PTag(_('This job was never executed.')));
+        $blockedWarning->addItem(new \Ease\TWB5\LinkButton('reschedule.php?job_id='.$jobber->getMyKey(), '♻️ '._('Re-run with the same environment'), 'warning'));
+    }
 }
 
 // Check if job is orphaned and show warning
