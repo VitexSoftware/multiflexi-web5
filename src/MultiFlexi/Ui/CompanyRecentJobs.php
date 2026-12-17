@@ -96,7 +96,7 @@ class CompanyRecentJobs extends \Ease\Html\DivTag
                     // Given up without ever running
                     $reason = '<div class="nc-muted nc-small">🔒 '.htmlspecialchars((string) $job['block_reason']).'</div>';
 
-                    if ((int) $job['exitcode'] === 75) {
+                    if ((int) $job['exitcode'] === 75 && (new \MultiFlexi\Job($jobId))->isRerunnable()) {
                         $action = '<a class="btn btn-sm btn-warning" href="reschedule.php?job_id='.$jobId.'">'.htmlspecialchars(_('Re-run')).'&nbsp;♻️</a>';
                     }
                 }

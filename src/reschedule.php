@@ -44,7 +44,7 @@ WebPage::singleton()->addItem(new PageTop(_('Re-schedule Orphaned Job')));
 
 // Check if job has already started
 // A job given up because of an unavailable credential never ran and may be re-run
-$blocked = $jobber->isBlockedNeverExecuted();
+$blocked = $jobber->isRerunnable();
 
 if ($jobber->getDataValue('begin') && !$blocked) {
     WebPage::singleton()->container->addItem(new \Ease\TWB5\Alert('warning', _('This job has already been executed and cannot be re-scheduled.')));

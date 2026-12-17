@@ -9199,3 +9199,6 @@ msgstr "Spustit znovu se stejným prostředím"
 
 msgid "This job was never executed: %s. It will run with its original environment."
 msgstr "Tato úloha nebyla nikdy spuštěna: %s. Poběží se svým původním prostředím."
+
+msgid "Time window passed at %s; the next run takes over"
+msgstr "Časové okno uplynulo %s; práci převezme další spuštění"

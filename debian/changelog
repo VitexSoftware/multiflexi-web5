@@ -1,3 +1,9 @@
+multiflexi-web (2.6.3) unstable; urgency=medium
+
+  * Offer the re-run button only for jobs without a time limit.
+
+ -- vitex <info@vitexsoftware.cz>  Thu, 17 Dec 2026 19:05:17 +0100
+
 multiflexi-web (2.6.2) unstable; urgency=medium
 
   * Credential requirement badges read the shared

@@ -258,6 +258,9 @@ if (!empty($jobber->getDataValue('block_reason'))) {
 
     if ($jobber->isBlockedNeverExecuted()) {
         $blockedWarning->addItem(new \Ease\Html\PTag(_('This job was never executed.')));
+    }
+
+    if ($jobber->isRerunnable()) {
         $blockedWarning->addItem(new \Ease\TWB5\LinkButton('reschedule.php?job_id='.$jobber->getMyKey(), '♻️ '._('Re-run with the same environment'), 'warning'));
     }
 }
