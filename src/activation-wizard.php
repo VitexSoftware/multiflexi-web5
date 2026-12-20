@@ -422,7 +422,7 @@ if ($step === 'complete' && isset($runtemplateId)) {
     $summaryTable->addRowColumns([
         new \Ease\Html\StrongTag(_('Company')),
         new \Ease\Html\SpanTag([
-            $company->getDataValue('logo') ? new \Ease\Html\ImgTag($company->getDataValue('logo'), $company->getRecordName(), ['height' => '20', 'style' => 'margin-right: 5px;']) : '',
+            $company->getLogoUrl() ? new \Ease\Html\ImgTag($company->getLogoUrl(), $company->getRecordName(), ['height' => '20', 'style' => 'margin-right: 5px;']) : '',
             $company->getRecordName(),
         ]),
     ]);

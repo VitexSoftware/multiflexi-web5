@@ -198,7 +198,7 @@ EOD);
         // Add selected company logo
         if (!empty($this->wizardData['company_id'])) {
             $company = new \MultiFlexi\Company($this->wizardData['company_id']);
-            $logo = $company->getDataValue('logo');
+            $logo = $company->getLogoUrl();
 
             if ($logo) {
                 $steps[1] .= ' <img src="'.$logo.'" style="height: 20px; margin-left: 5px;" />';
@@ -1260,7 +1260,7 @@ EOD,
         $summaryTable->addRowColumns([
             new \Ease\Html\StrongTag(_('Company')),
             new \Ease\Html\SpanTag([
-                $company->getDataValue('logo') ? new \Ease\Html\ImgTag($company->getDataValue('logo'), $company->getRecordName(), ['height' => '20', 'style' => 'margin-right: 5px;']) : '',
+                $company->getLogoUrl() ? new \Ease\Html\ImgTag($company->getLogoUrl(), $company->getRecordName(), ['height' => '20', 'style' => 'margin-right: 5px;']) : '',
                 $company->getRecordName(),
             ]),
         ]);

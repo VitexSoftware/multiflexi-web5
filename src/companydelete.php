@@ -114,8 +114,8 @@ if ($runtemplatesToRemove || $credentialsToRemove) {
 $instanceRow = new Row();
 $instanceRow->addColumn(4, $leftColumn);
 
-if (empty($companies->getDataValue('logo')) === false) {
-    $rightColumn[] = new \Ease\Html\ImgTag($companies->getDataValue('logo'), 'logo', ['class' => 'img-fluid']);
+if ($companies->getLogoUrl() !== null) {
+    $rightColumn[] = new \Ease\Html\ImgTag($companies->getLogoUrl(), 'logo', ['class' => 'img-fluid']);
 }
 
 $rightColumn[] = new EnvironmentView($companyEnver);
