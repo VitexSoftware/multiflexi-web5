@@ -111,11 +111,16 @@ if ($what === 'all' || $what === 'Job') {
 
     // Search job output via job_output_lines (stdout/stderr columns no longer exist on job table)
     $outputLines = new \MultiFlexi\JobOutputLine();
-    $matchingJobIds = $outputLines->getFluentPDO()
-        ->from('job_output_lines')
-        ->select(null)->select('DISTINCT job_id')
-        ->where('line LIKE ?', '%'.$searchTerm.'%')
-        ->fetchAll(\PDO::FETCH_COLUMN);
+    // FluentPDO::fetchAll() expects an index column name, not a PDO fetch mode.
+    // Passing \PDO::FETCH_COLUMN crashes with "strpos(): Argument #1 ($haystack) must be of type string, int given".
+    $matchingJobIds = array_column(
+        $outputLines->getFluentPDO()
+            ->from('job_output_lines')
+            ->select(null)->select('DISTINCT job_id')
+            ->where('line LIKE ?', '%'.$searchTerm.'%')
+            ->fetchAll(),
+        'job_id'
+    );
 
     // Also match by job ID
     if (is_numeric($searchTerm)) {
