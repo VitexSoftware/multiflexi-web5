@@ -1,3 +1,11 @@
+multiflexi-web (2.6.4) unstable; urgency=medium
+
+  * Use Font Awesome 6 from libjs-font-awesome6. The package pointed to the
+    Font Awesome 4.7 stylesheet, so "fas" icons were shown as hex code boxes
+    (vitex#372).
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Tue, 22 Dec 2026 14:31:07 +0100
+
 multiflexi-web (2.6.3) unstable; urgency=medium
 
   * Offer the re-run button only for jobs without a time limit.

@@ -23,7 +23,7 @@ Depends: ${misc:Depends},
  php-rcubitto-json-pretty,
  libjs-jquery-datatables,
  libjs-jquery-selectize.js,
- libjs-font-awesome,
+ libjs-font-awesome6,
  php-cli,
  php-mcrypt | php-sodium | php8.1-sodium | php8.2-sodium | php8.3-sodium | php8.4-sodium | libsodium23
 Recommends: multiflexi-api

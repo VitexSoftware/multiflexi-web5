@@ -15,6 +15,9 @@ override_dh_install:
 	mkdir -p debian/tmp/
 	jq '.version = "'`dpkg-parsechangelog | sed -n 's/^Version: //p'| sed 's/~.*//'`'"'  composer.json |sponge debian/tmp/composer.json
 	dh_install
+	# Font Awesome comes from libjs-font-awesome6, drop the copy used when running from git
+	rm -rf debian/multiflexi-web5/usr/share/multiflexi-web/css/font-awesome.min.css* \
+		debian/multiflexi-web5/usr/share/multiflexi-web/css/webfonts
 	sed -i "1a defined('APP_NAME') || define('APP_NAME', '$(PKG_SOURCE)');" \
 		debian/multiflexi-web5/usr/share/php/multiflexi-web/autoload.php
 	sed -i "s|'unknown'|'$(PKG_SOURCE)'|" debian/multiflexi-web5/usr/share/php/multiflexi-web/autoload.php
@@ -31,6 +34,6 @@ override_dh_install:
 	sed -i -e 's/js\/dataTables.bootstrap4.js/\/javascript\/jquery-datatables\/dataTables.bootstrap4.js/g' debian/multiflexi-web5/usr/lib/multiflexi-web/MultiFlexi/Ui/DBDataTable.php
 	sed -i -e 's/css\/dataTables.bootstrap4.css/\/javascript\/jquery-datatables\/css\/dataTables.bootstrap4.css/g' debian/multiflexi-web5/usr/lib/multiflexi-web/MultiFlexi/Ui/DBDataTable.php
 	sed -i 's/css\/selectize/\/javascript\/selectize.js\/css\/selectize/' debian/multiflexi-web5/usr/lib/multiflexi-web/MultiFlexi/Ui/DBDataTable.php
-	sed -i -e 's/css\/font-awesome.min.css/\/javascript\/font-awesome\/css\/font-awesome.min.css/g' debian/multiflexi-web5/usr/lib/multiflexi-web/MultiFlexi/Ui/WebPage.php
+	sed -i -e 's/css\/font-awesome.min.css/\/javascript\/font-awesome6\/css\/all.min.css/g' debian/multiflexi-web5/usr/lib/multiflexi-web/MultiFlexi/Ui/WebPage.php
 	sed -i -e 's/\.\.\/i18n/\/usr\/share\/locale/g'            	     debian/multiflexi-web5/usr/share/multiflexi-web/init.php
 ##	sed -i "s/'';/'$$(echo $${BUILD_NUMBER})';/"  src/MultiFlexi/Ui/PageBottom.php
